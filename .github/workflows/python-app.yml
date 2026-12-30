@@ -8,20 +8,10 @@ on:
       - "CHANGELOG.md"
       - "LICENSE"
       - "docs/**"
-      - ".github/**"
-  pull_request_target:
-    branches: [ main ]
-    paths-ignore:
-      - "README.md"
-      - "CHANGELOG.md"
-      - "LICENSE"
-      - "docs/**"
-      - ".github/**"
 
 jobs:
   lint-and-build:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
     permissions:
       contents: read
     steps:
@@ -63,7 +53,7 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request_target'
+    if: github.event.pull_request.head.repo.full_name == github.repository
     environment: otter-service
     permissions:
       contents: read
