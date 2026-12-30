@@ -140,7 +140,7 @@ jobs:
       - name: Build and push Docker image
         if: github.ref_type == 'tag'
         run: |
-          gcloud builds submit \
+          gcloud builds submit --suppress-logs \
             --substitutions=_TAG_NAME=${{ github.ref_name }} \
             --config ./cloudbuild.yaml
 
