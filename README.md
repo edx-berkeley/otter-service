@@ -147,9 +147,10 @@ The following must be configured on the repository (or the `edx-berkeley` organi
 
 **Secrets (`secrets.*`):**
 
+Google Cloud needs no secret: `docker-grade-check.yml`, `cleanup-firestore-orphans.yml`, `python-app.yml` and `release.yml` sign in with Workload Identity Federation (`otter-pool`) as `otter-sa`.
+
 | Name | Description |
 |---|---|
-| `GCP_SA_KEY` | GCP service account JSON key (used by `docker-grade-check.yml`) |
 | `GCP_PROJECT` | GCP project ID (e.g., `data8x-scratch`) |
 | `OTTER_GH_APP_PRIVATE_KEY` | Private key for the GitHub App that reads autograder repos (shared with edx-user-image and xDevs) |
 | `PRIVATE_KEY_SECRET` | Private key for the GitHub App that opens PRs in edx-hub |

@@ -13,7 +13,7 @@ Safety:
 - Skips collections whose newest doc is younger than --min-age-hours
   (default 6h), so an in-flight test isn't truncated mid-run.
 
-Run from a GH Actions workflow on a cron, with GCP_SA_KEY in env.
+Run from a GH Actions workflow on a cron, signed in as otter-sa via Workload Identity Federation.
 """
 import argparse
 import re
