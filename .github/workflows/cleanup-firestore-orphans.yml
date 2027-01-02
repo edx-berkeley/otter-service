@@ -24,6 +24,9 @@ on:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
@@ -38,7 +41,8 @@ jobs:
       - name: Authenticate to GCP
         uses: google-github-actions/auth@v3
         with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          workload_identity_provider: projects/75088546496/locations/global/workloadIdentityPools/otter-pool/providers/github-actions
+          service_account: otter-sa@data8x-scratch.iam.gserviceaccount.com
 
       - name: Sweep stale otter-ci-* collections
         run: |
